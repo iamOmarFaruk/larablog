@@ -58,3 +58,51 @@ a.btn,
 .btn {
     cursor: pointer;
 }
+
+/* Swiper Slider Customization */
+.swiper-pagination-bullet {
+    background-color: white !important;
+    opacity: 0.5 !important;
+    transition: all 0.3s ease;
+}
+
+.swiper-pagination-bullet-active {
+    background-color: var(--color-primary-400) !important;
+    opacity: 1 !important;
+    transform: scale(1.2);
+}
+
+/* Staggered Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    opacity: 0;
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Stagger Delays - triggered when slide is active */
+.swiper-slide-active .stagger-1 {
+    animation-delay: 0.2s;
+}
+
+.swiper-slide-active .stagger-2 {
+    animation-delay: 0.4s;
+}
+
+.swiper-slide-active .stagger-3 {
+    animation-delay: 0.6s;
+}
+
+.swiper-slide-active .stagger-4 {
+    animation-delay: 0.8s;
+}

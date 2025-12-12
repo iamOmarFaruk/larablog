@@ -2,37 +2,55 @@
 
 @section('content')
     <!-- Hero Section with Parallax -->
-    <div class="relative h-[600px] flex items-center justify-center overflow-hidden" x-data="{ scroll: 0 }"
-        @scroll.window="scroll = window.pageYOffset">
-        <div class="absolute inset-0 z-0 bg-cover bg-center"
-            style="background-image: url('https://images.unsplash.com/photo-1499750310159-5b5f09692c6f?ixlib=rb-1.2.1&auto=format&fit=crop&w=2000&q=80');"
-            :style="'transform: translateY(' + (scroll * 0.5) + 'px)'">
-            <div class="absolute inset-0 bg-slate-900/60 mix-blend-multiply"></div>
+    <!-- Hero Slider Section -->
+    <div class="hero-swiper swiper h-[600px] w-full relative group">
+        <div class="swiper-wrapper">
+            @foreach($sliderPosts as $post)
+                <div class="swiper-slide relative flex items-center justify-center overflow-hidden">
+                    <div class="absolute inset-0 z-0 bg-cover bg-center" style="background-image: url('{{ $post->image }}');">
+                        <div class="absolute inset-0 bg-secondary-900/60 mix-blend-multiply"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-secondary-900/90 via-transparent to-transparent">
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex items-center justify-center w-full h-full px-4">
+                        <div class="text-center max-w-4xl">
+                            <a href="{{ route('categories.show', $post->category) }}"
+                                class="inline-block px-5 py-2 mb-6 rounded-full bg-white/10 text-white text-sm font-semibold backdrop-blur-md border border-white/20 hover:bg-white/20 transition-all animate-fade-in-up stagger-1">
+                                {{ $post->category->name }}
+                            </a>
+                            <h1
+                                class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 tracking-tight leading-tight animate-fade-in-up stagger-2">
+                                <a href="{{ route('posts.show', $post) }}" class="hover:text-primary-300 transition-colors">
+                                    {{ $post->title }}
+                                </a>
+                            </h1>
+                            <p
+                                class="text-lg md:text-xl text-gray-200/90 mb-10 leading-relaxed max-w-2xl mx-auto line-clamp-2 animate-fade-in-up stagger-3">
+                                {!! Str::limit(strip_tags($post->content), 150) !!}
+                            </p>
+                            <div class="animate-fade-in-up stagger-4">
+                                <a href="{{ route('posts.show', $post) }}"
+                                    class="inline-flex items-center px-8 py-4 text-base font-semibold rounded-full text-secondary-900 bg-white hover:bg-gray-100 hover:shadow-xl transition-all cursor-pointer shadow-lg">
+                                    Read Article
+                                    <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
         </div>
 
-        <div class="relative z-10 text-center max-w-4xl px-4" x-data="{ show: false }"
-            x-init="setTimeout(() => show = true, 100)">
-            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight transition-all duration-1000 transform"
-                :class="show ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'">
-                Explore the <span class="text-primary-200">Future</span>
-                of Tech
-            </h1>
-            <p class="text-xl md:text-2xl text-gray-200 mb-10 transition-all duration-1000 delay-300 transform"
-                :class="show ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'">
-                Read articles by category, deep dive into insights, and join the conversation.
-            </p>
-            <div class="transition-all duration-1000 delay-500 transform"
-                :class="show ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'">
-                <a href="#recent-posts"
-                    class="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-accent-500 hover:bg-accent-600 hover:shadow-lg transition-all cursor-pointer">
-                    Start Reading
-                    <svg class="ml-2 -mr-1 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                    </svg>
-                </a>
-            </div>
-        </div>
+        <!-- Navigation -->
+        <div class="swiper-button-next !text-white/50 hover:!text-white transition-colors"></div>
+        <div class="swiper-button-prev !text-white/50 hover:!text-white transition-colors"></div>
+
+        <!-- Pagination -->
+        <div class="swiper-pagination !bottom-8"></div>
     </div>
 
     <!-- Category Section -->

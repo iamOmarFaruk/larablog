@@ -11,13 +11,19 @@ class HomeController extends Controller
     public function index()
     {
         $categories = Category::withCount('posts')->get();
+        $sliderPosts = Post::with(['category', 'user'])
+            ->where('status', 'published')
+            ->latest('published_at')
+            ->take(5)
+            ->get();
+
         $recentPosts = Post::with(['category', 'user'])
             ->where('status', 'published')
             ->latest('published_at')
             ->take(6)
             ->get();
 
-        return view('home', compact('categories', 'recentPosts'));
+        return view('home', compact('categories', 'recentPosts', 'sliderPosts'));
     }
 
     public function show(Post $post) // Route model binding by ID or Slug? Usually Slug.
