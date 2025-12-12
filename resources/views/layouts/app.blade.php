@@ -27,10 +27,12 @@
 </head>
 
 <body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen">
-    <nav class="bg-white/80 backdrop-blur-md border-b border-gray-100 fixed w-full z-50 transition-all duration-300"
-        x-data="{ scrolled: false }" @scroll.window="scrolled = (window.pageYOffset > 20)">
+    <nav class="fixed w-full z-50 transition-transform duration-300 bg-white/80 backdrop-blur-md"
+        x-data="{ show: true, lastScroll: 0 }"
+        @scroll.window="let cur = window.pageYOffset; show = (cur < lastScroll) || cur < 10; lastScroll = cur"
+        :class="show ? 'translate-y-0' : '-translate-y-full'">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
+            <div class="flex justify-between h-20 items-center">
                 <!-- Logo -->
                 <div class="flex items-center">
                     <a href="/" class="flex-shrink-0 flex items-center gap-2 group">
@@ -44,14 +46,14 @@
 
                 <!-- Navigation Links -->
                 <div class="hidden sm:flex sm:items-center sm:ml-6 gap-6">
-                    <a href="/" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">Home</a>
+                    <a href="/"
+                        class="text-gray-800 hover:text-primary-600 font-bold text-lg transition-colors">Home</a>
                     <a href="/categories"
-                        class="text-gray-600 hover:text-primary-600 font-medium transition-colors">Categories</a>
-
+                        class="text-gray-800 hover:text-primary-600 font-bold text-lg transition-colors">Categories</a>
                     @auth
                         <div class="relative" x-data="{ open: false }">
                             <button @click="open = !open" @click.away="open = false"
-                                class="flex items-center gap-2 text-gray-600 hover:text-primary-600 font-medium transition-colors focus:outline-none">
+                                class="flex items-center gap-2 text-gray-800 hover:text-primary-600 font-bold text-lg transition-colors focus:outline-none">
                                 <span>{{ Auth::user()->name }}</span>
                                 <svg class="w-4 h-4 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd"
@@ -60,7 +62,6 @@
                                 </svg>
                             </button>
 
-                            <!-- Dropdown -->
                             <div x-show="open" x-transition.origin.top.right x-cloak
                                 class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-1 z-50">
                                 @if(Auth::user()->isAdmin())
@@ -77,8 +78,8 @@
                             </div>
                         </div>
                     @else
-                        <a href="/login" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">Log
-                            in</a>
+                        <a href="/login"
+                            class="text-gray-800 hover:text-primary-600 font-bold text-lg transition-colors">Log in</a>
                         <a href="/register"
                             class="px-5 py-2.5 bg-accent-500 text-white rounded-lg font-medium hover:bg-accent-600 transition-colors shadow-sm cursor-pointer">Get
                             Started</a>
