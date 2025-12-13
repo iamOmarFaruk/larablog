@@ -14,7 +14,20 @@
     </style>
 </head>
 
-<body class="bg-gray-100 font-sans antialiased" x-data="{ sidebarOpen: false }">
+<body class="bg-gray-100 font-sans antialiased" x-data="{ sidebarOpen: false, pageLoaded: false }"
+    x-init="window.addEventListener('load', () => { setTimeout(() => pageLoaded = true, 300) })">
+
+    <!-- Creative Page Loader -->
+    <div class="page-loader" :class="pageLoaded && 'hidden'">
+        <div class="loader-waves">
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="loader-droplet"></div>
+        </div>
+        <div class="loader-text">Admin Panel</div>
+    </div>
+
     <div class="flex h-screen overflow-hidden">
         <!-- Mobile Sidebar Overlay -->
         <div x-show="sidebarOpen" x-cloak @click="sidebarOpen = false" class="fixed inset-0 z-20 bg-black/50 lg:hidden"

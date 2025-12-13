@@ -26,7 +26,20 @@
     </style>
 </head>
 
-<body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen">
+<body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen" x-data="{ pageLoaded: false }"
+    x-init="window.addEventListener('load', () => { setTimeout(() => pageLoaded = true, 300) })">
+
+    <!-- Creative Page Loader -->
+    <div class="page-loader" :class="pageLoaded && 'hidden'">
+        <div class="loader-waves">
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="loader-droplet"></div>
+        </div>
+        <div class="loader-text">Loading...</div>
+    </div>
+
     <nav class="fixed w-full z-50 transition-transform duration-300 bg-white/80 backdrop-blur-md"
         x-data="{ show: true, lastScroll: 0, mobileOpen: false }"
         @scroll.window="let cur = window.pageYOffset; show = (cur < lastScroll) || cur < 10; lastScroll = cur"
