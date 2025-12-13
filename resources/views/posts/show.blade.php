@@ -7,7 +7,7 @@
             <div class="absolute inset-0 bg-cover bg-center opacity-40 grayscale"
                 style="background-image: url('{{ $post->image }}');"></div>
             <div class="absolute inset-0 bg-black/20"></div>
-            <div class="absolute inset-x-0 bottom-0 p-4 sm:p-6 md:p-8 pb-12 sm:pb-16">
+            <div class="absolute inset-x-0 bottom-0 p-4 sm:p-6 md:p-8 pb-16 sm:pb-20">
                 <div class="max-w-4xl mx-auto">
                     <a href="{{ route('categories.show', $post->category) }}"
                         class="inline-block px-3 py-1 mb-3 sm:mb-4 rounded-md bg-white/10 text-white text-xs font-medium tracking-wide border border-white/20 hover:bg-white/20 transition-colors">
@@ -33,7 +33,7 @@
             </div>
         </div>
 
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 sm:-mt-8 relative z-10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-10 relative z-10">
             <!-- Content Card -->
             <div class="bg-white rounded-xl sm:rounded-2xl shadow-xl p-5 sm:p-8 md:p-12 mb-8 sm:mb-12">
                 <div
