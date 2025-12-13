@@ -22,7 +22,7 @@
                                 {{ $post->category->name }}
                             </a>
                             <h1
-                                class="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4 sm:mb-6 tracking-tight leading-tight animate-fade-in-up stagger-2">
+                                class="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold text-white mb-4 sm:mb-6 tracking-tight leading-tight animate-fade-in-up stagger-2">
                                 <a href="{{ route('posts.show', $post) }}" class="hover:text-primary-300 transition-colors">
                                     {{ $post->title }}
                                 </a>
