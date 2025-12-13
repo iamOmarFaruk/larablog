@@ -65,12 +65,12 @@
                                     class="text-primary-600 hover:text-primary-900 mr-4">Edit</a>
                             @endcan
                             @can('delete', $category)
-                                <form action="{{ route('admin.categories.destroy', $category) }}" method="POST" class="inline-block"
-                                    onsubmit="handleDelete(event, {title: 'Delete Category?', message: 'Are you sure you want to delete \"
-                                    {{ addslashes($category->name) }}\"? This action cannot be undone.'})">
+                                <form action="{{ route('admin.categories.destroy', $category) }}" method="POST"
+                                    class="inline-block">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="text-red-600 hover:text-red-900">Delete</button>
+                                    <button type="submit" class="text-red-600 hover:text-red-900"
+                                        onclick="confirmDelete(event, {title: 'Delete Category?', message: 'Are you sure you want to delete &quot;{{ $category->name }}&quot;? This action cannot be undone.'})">Delete</button>
                                 </form>
                             @endcan
                         </td>
@@ -123,12 +123,11 @@
                             class="text-sm text-primary-600 hover:text-primary-900 font-medium">Edit</a>
                     @endcan
                     @can('delete', $category)
-                        <form action="{{ route('admin.categories.destroy', $category) }}" method="POST" class="inline-block"
-                            onsubmit="handleDelete(event, {title: 'Delete Category?', message: 'Are you sure you want to delete \"
-                            {{ addslashes($category->name) }}\"?'})">
+                        <form action="{{ route('admin.categories.destroy', $category) }}" method="POST" class="inline-block">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="text-sm text-red-600 hover:text-red-900 font-medium">Delete</button>
+                            <button type="submit" class="text-sm text-red-600 hover:text-red-900 font-medium"
+                                onclick="confirmDelete(event, {title: 'Delete Category?', message: 'Are you sure you want to delete &quot;{{ $category->name }}&quot;?'})">Delete</button>
                         </form>
                     @endcan
                 </div>

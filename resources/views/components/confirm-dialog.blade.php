@@ -1,32 +1,16 @@
 <!-- Confirmation Modal -->
-<div x-data="confirmDialog()" x-show="open" x-cloak @keydown.escape.window="close()"
-    class="fixed inset-0 z-[10000] overflow-y-auto" style="display: none;">
+<div id="confirm-modal" class="fixed inset-0 z-[10000] overflow-y-auto hidden">
     <!-- Backdrop -->
-    <div x-show="open" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0"
-        x-transition:enter-end="opacity-100" x-transition:leave="ease-in duration-200"
-        x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
-        class="fixed inset-0 bg-black bg-opacity-50 transition-opacity" @click="close()"></div>
+    <div id="confirm-backdrop" class="fixed inset-0 bg-black bg-opacity-50 transition-opacity"></div>
 
     <!-- Modal -->
     <div class="flex min-h-screen items-center justify-center p-4">
-        <div x-show="open" x-transition:enter="ease-out duration-300"
-            x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-            x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100" x-transition:leave="ease-in duration-200"
-            x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
-            x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+        <div id="confirm-box"
             class="relative bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 transform transition-all">
 
             <!-- Icon -->
-            <div class="flex items-center justify-center w-14 h-14 mx-auto rounded-full"
-                :class="type === 'danger' ? 'bg-red-100' : 'bg-yellow-100'">
-                <svg x-show="type === 'danger'" class="w-8 h-8 text-red-600" fill="none" stroke="currentColor"
-                    viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
-                    </path>
-                </svg>
-                <svg x-show="type === 'warning'" class="w-8 h-8 text-yellow-600" fill="none" stroke="currentColor"
-                    viewBox="0 0 24 24">
+            <div class="flex items-center justify-center w-14 h-14 mx-auto rounded-full bg-red-100">
+                <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
                     </path>
@@ -35,19 +19,20 @@
 
             <!-- Content -->
             <div class="mt-4 text-center">
-                <h3 class="text-lg font-semibold text-gray-900" x-text="title"></h3>
-                <p class="mt-2 text-sm text-gray-600" x-text="message"></p>
+                <h3 id="confirm-title" class="text-lg font-semibold text-gray-900">Delete Confirmation</h3>
+                <p id="confirm-message" class="mt-2 text-sm text-gray-600">Are you sure you want to delete this item?
+                    This action cannot be undone.</p>
             </div>
 
             <!-- Actions -->
             <div class="mt-6 flex gap-3">
-                <button @click="close()"
-                    class="flex-1 px-4 py-2.5 bg-gray-100 text-gray-700 rounded-lg font-medium hover:bg-gray-200 transition-colors">
+                <button id="confirm-cancel"
+                    class="flex-1 px-4 py-2.5 bg-gray-100 text-gray-700 rounded-lg font-medium hover:bg-gray-200 transition-colors cursor-pointer">
                     Cancel
                 </button>
-                <button @click="confirm()" class="flex-1 px-4 py-2.5 rounded-lg font-medium transition-colors"
-                    :class="type === 'danger' ? 'bg-red-600 text-white hover:bg-red-700' : 'bg-yellow-600 text-white hover:bg-yellow-700'">
-                    <span x-text="confirmText"></span>
+                <button id="confirm-yes"
+                    class="flex-1 px-4 py-2.5 bg-red-600 text-white rounded-lg font-medium hover:bg-red-700 transition-colors cursor-pointer">
+                    Delete
                 </button>
             </div>
         </div>
@@ -55,64 +40,105 @@
 </div>
 
 <script>
-    // Global Confirmation Dialog
-    function confirmDialog() {
-        return {
-            open: false,
-            title: '',
-            message: '',
-            confirmText: 'Confirm',
-            type: 'danger', // danger, warning
-            callback: null,
+    // Confirmation Dialog System
+    window.ConfirmDialog = {
+        modal: null,
+        pendingForm: null,
 
-            show(options) {
-                this.title = options.title || 'Are you sure?';
-                this.message = options.message || 'This action cannot be undone.';
-                this.confirmText = options.confirmText || 'Confirm';
-                this.type = options.type || 'danger';
-                this.callback = options.onConfirm;
-                this.open = true;
+        init() {
+            this.modal = document.getElementById('confirm-modal');
+            const backdrop = document.getElementById('confirm-backdrop');
+            const cancelBtn = document.getElementById('confirm-cancel');
+            const confirmBtn = document.getElementById('confirm-yes');
 
-                return new Promise((resolve) => {
-                    this.callback = resolve;
-                });
-            },
+            // Close on backdrop click
+            backdrop.addEventListener('click', () => this.close());
 
-            confirm() {
-                if (this.callback) {
-                    this.callback(true);
+            // Cancel button
+            cancelBtn.addEventListener('click', () => this.close());
+
+            // Confirm button
+            confirmBtn.addEventListener('click', () => this.confirm());
+
+            // ESC key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !this.modal.classList.contains('hidden')) {
+                    this.close();
                 }
-                this.close();
-            },
+            });
+        },
 
-            close() {
-                if (this.callback && this.open) {
-                    this.callback(false);
-                }
-                this.open = false;
+        show(options) {
+            document.getElementById('confirm-title').textContent = options.title || 'Delete Confirmation';
+            document.getElementById('confirm-message').textContent = options.message ||
+                'Are you sure? This action cannot be undone.';
+            document.getElementById('confirm-yes').textContent = options.confirmText || 'Delete';
+
+            this.pendingForm = options.form || null;
+            this.modal.classList.remove('hidden');
+
+            // Add animation
+            this.modal.style.opacity = '0';
+            setTimeout(() => {
+                this.modal.style.opacity = '1';
+            }, 10);
+        },
+
+        close() {
+            this.modal.style.opacity = '0';
+            setTimeout(() => {
+                this.modal.classList.add('hidden');
+                this.pendingForm = null;
+            }, 200);
+        },
+
+        confirm() {
+            if (this.pendingForm) {
+                this.pendingForm.submit();
             }
-        };
-    }
-
-    // Global confirm helper
-    window.confirmAction = async function (options) {
-        const dialog = document.querySelector('[x-data*="confirmDialog"]').__x.$data;
-        return await dialog.show(options);
+            this.close();
+        }
     };
 
-    // Enhanced form deletion
-    window.handleDelete = async function (event, options = {}) {
-        event.preventDefault();
+    // Initialize when DOM is ready
+    document.addEventListener('DOMContentLoaded', function() {
+        ConfirmDialog.init();
+    });
 
-        const confirmed = await confirmAction({
+    // Global function to handle delete
+    window.confirmDelete = function(event, options = {}) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        ConfirmDialog.show({
             title: options.title || 'Delete Confirmation',
             message: options.message || 'Are you sure you want to delete this? This action cannot be undone.',
             confirmText: options.confirmText || 'Delete',
-            type: 'danger'
+            form: event.target.closest('form')
         });
 
-        if (confirmed) {
-            event.target.submit();
-        }
+        return false;
     };
 </script>
+
+<style>
+    #confirm-modal {
+        transition: opacity 0.2s ease;
+    }
+
+    #confirm-box {
+        animation: modalSlideIn 0.3s ease-out;
+    }
+
+    @keyframes modalSlideIn {
+        from {
+            opacity: 0;
+            transform: scale(0.95) translateY(-10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    }
+</style>
