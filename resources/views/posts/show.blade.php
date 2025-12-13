@@ -86,8 +86,8 @@
                         <form @submit.prevent="submitComment">
                             <h4 class="text-sm font-semibold text-gray-700 mb-3">Leave a comment</h4>
                             <textarea x-model="newComment"
-                                class="w-full rounded-lg border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 mb-3"
-                                rows="3" placeholder="Join the discussion..." required></textarea>
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 shadow-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500 mb-4 text-base placeholder-gray-400 resize-none"
+                                rows="4" placeholder="Join the discussion..." required></textarea>
                             <div class="flex justify-end">
                                 <button type="submit"
                                     class="px-6 py-2 bg-primary-600 text-white font-medium rounded-lg hover:bg-primary-700 transition-colors shadow-sm disabled:opacity-50"
