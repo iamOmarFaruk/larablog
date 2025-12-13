@@ -92,10 +92,10 @@
                                 rows="4" placeholder="Join the discussion..." required></textarea>
                             <div class="flex justify-end">
                                 <button type="submit"
-                                    class="px-6 py-2 bg-primary-600 text-white font-medium rounded-lg hover:bg-primary-700 transition-colors shadow-sm disabled:opacity-50"
-                                    :disabled="loading">
-                                    <span x-show="!loading">Post Comment</span>
-                                    <span x-show="loading">Posting...</span>
+                                    class="px-6 py-2.5 bg-primary-600 text-white font-medium rounded-lg hover:bg-primary-700 transition-colors shadow-sm disabled:opacity-50"
+                                    :disabled="submitting">
+                                    <span x-show="!submitting">Post Comment</span>
+                                    <span x-show="submitting">Posting...</span>
                                 </button>
                             </div>
                         </form>
@@ -127,17 +127,17 @@
                 count: {{ $post->likes()->count() }},
                 async toggleLike() {
                     @auth
-                    try {
-                        const response = await axios.post('{{ route('likes.toggle', $post) }}');
-                        this.liked = response.data.liked;
-                        this.count = response.data.count;
-                    } catch (error) {
-                        console.error('Error toggling like:', error);
-                    }
+                            try {
+                            const response = await axios.post('{{ route('likes.toggle', $post) }}');
+                            this.liked = response.data.liked;
+                            this.count = response.data.count;
+                        } catch (error) {
+                            console.error('Error toggling like:', error);
+                        }
                     @else
-                    window.location.href = '/login';
+                        window.location.href = '/login';
                     @endauth
-                }
+                    }
             }
         }
 
@@ -145,61 +145,61 @@
             return {
                 newComment: '',
                 submitting: false,
-                
+
                 createCommentHTML(comment) {
                     const initials = comment.user.name.substring(0, 2).toUpperCase();
                     return `
-                        <div class="flex space-x-4 mb-4 animate-fade-in" id="comment-${comment.id}">
-                            <div class="flex-shrink-0">
-                                <div class="h-10 w-10 rounded-full bg-primary-100 text-primary-600 flex items-center justify-center font-bold text-sm">
-                                    ${initials}
-                                </div>
-                            </div>
-                            <div class="flex-grow">
-                                <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
-                                    <div class="flex justify-between items-center mb-2">
-                                        <h5 class="font-bold text-gray-900">${comment.user.name}</h5>
-                                        <span class="text-xs text-gray-500">just now</span>
+                            <div class="flex space-x-4 mb-4 animate-fade-in" id="comment-${comment.id}">
+                                <div class="flex-shrink-0">
+                                    <div class="h-10 w-10 rounded-full bg-primary-100 text-primary-600 flex items-center justify-center font-bold text-sm">
+                                        ${initials}
                                     </div>
-                                    <p class="text-gray-700 text-sm mb-3">${this.escapeHtml(comment.content)}</p>
+                                </div>
+                                <div class="flex-grow">
+                                    <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                                        <div class="flex justify-between items-center mb-2">
+                                            <h5 class="font-bold text-gray-900">${comment.user.name}</h5>
+                                            <span class="text-xs text-gray-500">just now</span>
+                                        </div>
+                                        <p class="text-gray-700 text-sm mb-3">${this.escapeHtml(comment.content)}</p>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    `;
+                        `;
                 },
-                
+
                 escapeHtml(text) {
                     const div = document.createElement('div');
                     div.textContent = text;
                     return div.innerHTML;
                 },
-                
+
                 async submitComment() {
                     if (!this.newComment.trim() || this.submitting) return;
-                    
+
                     const content = this.newComment;
                     this.submitting = true;
-                    
+
                     try {
                         const response = await axios.post('{{ route('comments.store', $post) }}', {
                             content: content
                         });
-                        
+
                         // Add comment to DOM instantly
                         const commentsList = document.getElementById('comments-list');
                         const newCommentHtml = this.createCommentHTML(response.data.comment);
                         commentsList.insertAdjacentHTML('afterbegin', newCommentHtml);
-                        
+
                         // Clear the input
                         this.newComment = '';
-                        
+
                         // Update comment count in the interact bar
                         const commentCountEl = document.querySelector('a[href="#comments"] span');
                         if (commentCountEl) {
                             const currentCount = parseInt(commentCountEl.textContent) || 0;
                             commentCountEl.textContent = `${currentCount + 1} Comments`;
                         }
-                        
+
                     } catch (error) {
                         console.error('Error posting comment:', error);
                         alert('Failed to post comment. Please try again.');
@@ -207,15 +207,15 @@
                         this.submitting = false;
                     }
                 },
-                
+
                 async submitReply(event, parentId) {
                     const form = event.target;
                     const textarea = form.querySelector('textarea');
                     const content = textarea.value;
                     const submitBtn = form.querySelector('button[type="submit"]');
-                    
+
                     if (!content.trim()) return;
-                    
+
                     submitBtn.disabled = true;
                     submitBtn.textContent = 'Posting...';
 
@@ -224,11 +224,11 @@
                             content: content,
                             parent_id: parentId
                         });
-                        
+
                         // Find parent comment and add reply
                         const parentComment = document.getElementById(`comment-${parentId}`);
                         let repliesContainer = parentComment.querySelector('.replies-container');
-                        
+
                         if (!repliesContainer) {
                             // Create replies container if it doesn't exist
                             const parentContent = parentComment.querySelector('.flex-grow');
@@ -236,14 +236,14 @@
                             repliesContainer.className = 'mt-4 pl-4 border-l-2 border-gray-100 replies-container';
                             parentContent.appendChild(repliesContainer);
                         }
-                        
+
                         const replyHtml = this.createCommentHTML(response.data.comment);
                         repliesContainer.insertAdjacentHTML('beforeend', replyHtml);
-                        
+
                         // Clear and close the reply form
                         textarea.value = '';
                         form.closest('[x-data]').__x.$data.replyOpen = false;
-                        
+
                     } catch (error) {
                         console.error('Error replying:', error);
                         alert('Failed to reply. Please try again.');
@@ -258,9 +258,17 @@
 
     <style>
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
+
         .animate-fade-in {
             animation: fadeIn 0.3s ease-out;
         }

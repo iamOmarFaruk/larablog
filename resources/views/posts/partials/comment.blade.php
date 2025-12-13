@@ -27,13 +27,13 @@
                     <div x-show="replyOpen" x-cloak class="mt-3">
                         <form @submit.prevent="submitReply($event, {{ $comment->id }})">
                             <textarea
-                                class="w-full rounded-lg border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 text-sm"
-                                rows="2" placeholder="Write a reply..." required></textarea>
-                            <div class="mt-2 flex justify-end space-x-2">
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 shadow-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500 text-sm placeholder-gray-400 resize-none"
+                                rows="3" placeholder="Write a reply..." required></textarea>
+                            <div class="mt-3 flex justify-end space-x-2">
                                 <button type="button" @click="replyOpen = false"
-                                    class="text-xs text-gray-500 hover:text-gray-700">Cancel</button>
+                                    class="px-4 py-2 text-sm text-gray-500 hover:text-gray-700 font-medium">Cancel</button>
                                 <button type="submit"
-                                    class="px-3 py-1 bg-primary-600 text-white text-xs rounded-lg hover:bg-primary-700 transition-colors">Post
+                                    class="px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-lg hover:bg-primary-700 transition-colors">Post
                                     Reply</button>
                             </div>
                         </form>
