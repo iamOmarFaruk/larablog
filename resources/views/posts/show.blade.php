@@ -213,6 +213,7 @@
                     const textarea = form.querySelector('textarea');
                     const content = textarea.value;
                     const submitBtn = form.querySelector('button[type="submit"]');
+                    const replyContainer = form.closest('[x-data]');
 
                     if (!content.trim()) return;
 
@@ -240,17 +241,21 @@
                         const replyHtml = this.createCommentHTML(response.data.comment);
                         repliesContainer.insertAdjacentHTML('beforeend', replyHtml);
 
-                        // Clear and close the reply form
+                        // Clear the textarea and hide the form
                         textarea.value = '';
-                        form.closest('[x-data]').__x.$data.replyOpen = false;
+                        
+                        // Use Alpine's _x_dataStack to close the reply form
+                        if (replyContainer && replyContainer._x_dataStack) {
+                            replyContainer._x_dataStack[0].replyOpen = false;
+                        }
 
                     } catch (error) {
                         console.error('Error replying:', error);
                         alert('Failed to reply. Please try again.');
-                    } finally {
-                        submitBtn.disabled = false;
-                        submitBtn.textContent = 'Post Reply';
                     }
+                    
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Post Reply';
                 }
             }
         }
