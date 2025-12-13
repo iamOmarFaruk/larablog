@@ -83,7 +83,7 @@
                             @endcan
                             @can('delete', $post)
                                 <form action="{{ route('admin.posts.destroy', $post) }}" method="POST" class="inline-block"
-                                    onsubmit="return confirm('Are you sure?');">
+                                    onsubmit="handleDelete(event, {title: 'Delete Post?', message: 'Are you sure you want to delete \"{{ addslashes($post->title) }}\"? This action cannot be undone.'})">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="text-red-600 hover:text-red-900">Delete</button>
@@ -146,7 +146,7 @@
                         <a href="{{ route('admin.posts.edit', $post) }}" class="text-sm text-primary-600 hover:text-primary-900 font-medium">Edit</a>
                     @endcan
                     @can('delete', $post)
-                        <form action="{{ route('admin.posts.destroy', $post) }}" method="POST" class="inline-block" onsubmit="return confirm('Are you sure?');">
+                        <form action="{{ route('admin.posts.destroy', $post) }}" method="POST" class="inline-block" onsubmit="handleDelete(event, {title: 'Delete Post?', message: 'Are you sure you want to delete \"{{ addslashes($post->title) }}\"?'})">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="text-sm text-red-600 hover:text-red-900 font-medium">Delete</button>

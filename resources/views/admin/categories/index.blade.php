@@ -66,7 +66,8 @@
                             @endcan
                             @can('delete', $category)
                                 <form action="{{ route('admin.categories.destroy', $category) }}" method="POST" class="inline-block"
-                                    onsubmit="return confirm('Are you sure?');">
+                                    onsubmit="handleDelete(event, {title: 'Delete Category?', message: 'Are you sure you want to delete \"
+                                    {{ addslashes($category->name) }}\"? This action cannot be undone.'})">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="text-red-600 hover:text-red-900">Delete</button>
@@ -123,7 +124,8 @@
                     @endcan
                     @can('delete', $category)
                         <form action="{{ route('admin.categories.destroy', $category) }}" method="POST" class="inline-block"
-                            onsubmit="return confirm('Are you sure?');">
+                            onsubmit="handleDelete(event, {title: 'Delete Category?', message: 'Are you sure you want to delete \"
+                            {{ addslashes($category->name) }}\"?'})">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="text-sm text-red-600 hover:text-red-900 font-medium">Delete</button>

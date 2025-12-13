@@ -32,6 +32,9 @@
     <!-- Toast Notifications -->
     @include('components.toast')
 
+    <!-- Confirmation Dialog -->
+    @include('components.confirm-dialog')
+
     <div class="flex h-screen overflow-hidden">
         <!-- Mobile Sidebar Overlay -->
         <div x-show="sidebarOpen" x-cloak @click="sidebarOpen = false" class="fixed inset-0 z-20 bg-black/50 lg:hidden"

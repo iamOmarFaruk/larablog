@@ -157,6 +157,9 @@
     <!-- Toast Notifications -->
     @include('components.toast')
 
+    <!-- Confirmation Dialog -->
+    @include('components.confirm-dialog')
+
     <main class="flex-grow pt-16">
         @yield('content')
     </main>
