@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', 'Home')
+
 @section('content')
     <!-- Hero Section with Parallax -->
     <!-- Hero Slider Section -->

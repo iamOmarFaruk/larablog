@@ -1,5 +1,7 @@
 @extends('layouts.admin')
 
+@section('title', 'Categories')
+
 @section('content')
     <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
         <h2 class="text-xl sm:text-2xl font-bold text-gray-800">Categories</h2>

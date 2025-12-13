@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', $category->name)
+
 @section('content')
     <div class="bg-gray-900 py-10 sm:py-16 text-center text-white mb-8 sm:mb-12 relative overflow-hidden">
         <div class="absolute inset-0 bg-cover bg-center opacity-20 grayscale"
