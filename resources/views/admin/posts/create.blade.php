@@ -21,7 +21,7 @@
                 <div class="md:col-span-2">
                     <label for="title" class="block text-sm font-semibold text-gray-700 mb-2">Post Title</label>
                     <input type="text" name="title" id="title" value="{{ old('title') }}" required
-                        class="block w-full px-4 py-3 rounded-lg border-2 border-gray-200 shadow-sm focus:border-primary-500 focus:ring-2 focus:ring-primary-500 focus:ring-opacity-20 transition-colors text-base placeholder-gray-400"
+                        class="block w-full px-4 py-3 rounded-lg border border-gray-300 shadow-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-colors text-base placeholder-gray-400"
                         placeholder="Enter your post title">
                     @error('title')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
@@ -31,7 +31,7 @@
                 <div>
                     <label for="category_id" class="block text-sm font-semibold text-gray-700 mb-2">Category</label>
                     <select name="category_id" id="category_id" required
-                        class="block w-full px-4 py-3 rounded-lg border-2 border-gray-200 shadow-sm focus:border-primary-500 focus:ring-2 focus:ring-primary-500 focus:ring-opacity-20 transition-colors text-base">
+                        class="block w-full px-4 py-3 rounded-lg border border-gray-300 shadow-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-colors text-base">
                         <option value="">Select Category</option>
                         @foreach($categories as $category)
                             <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>
@@ -47,7 +47,7 @@
                 <div>
                     <label for="status" class="block text-sm font-semibold text-gray-700 mb-2">Status</label>
                     <select name="status" id="status" required
-                        class="block w-full px-4 py-3 rounded-lg border-2 border-gray-200 shadow-sm focus:border-primary-500 focus:ring-2 focus:ring-primary-500 focus:ring-opacity-20 transition-colors text-base">
+                        class="block w-full px-4 py-3 rounded-lg border border-gray-300 shadow-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-colors text-base">
                         <option value="draft" {{ old('status') == 'draft' ? 'selected' : '' }}>Draft</option>
                         <option value="published" {{ old('status') == 'published' ? 'selected' : '' }}>Published</option>
                     </select>
@@ -60,7 +60,7 @@
             <div>
                 <label for="content" class="block text-sm font-semibold text-gray-700 mb-2">Content</label>
                 <textarea name="content" id="content" rows="10" required
-                    class="block w-full px-4 py-3 rounded-lg border-2 border-gray-200 shadow-sm focus:border-primary-500 focus:ring-2 focus:ring-primary-500 focus:ring-opacity-20 transition-colors text-base font-mono placeholder-gray-400"
+                    class="block w-full px-4 py-3 rounded-lg border border-gray-300 shadow-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-colors text-base font-mono placeholder-gray-400"
                     placeholder="Write your post content here...">{{ old('content') }}</textarea>
                 @error('content')
                     <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
@@ -71,7 +71,7 @@
                 <label for="image" class="block text-sm font-semibold text-gray-700 mb-2">Featured Image</label>
                 <div class="mt-1">
                     <input type="file" name="image" id="image" accept="image/*"
-                        class="block w-full text-sm text-gray-600 border-2 border-gray-200 rounded-lg cursor-pointer bg-gray-50 focus:outline-none hover:bg-gray-100 transition-colors file:mr-4 file:py-3 file:px-6 file:rounded-l-lg file:border-0 file:text-sm file:font-semibold file:bg-primary-600 file:text-white hover:file:bg-primary-700 file:cursor-pointer">
+                        class="block w-full text-sm text-gray-600 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 focus:outline-none hover:bg-gray-100 transition-colors file:mr-4 file:py-3 file:px-6 file:rounded-l-lg file:border-0 file:text-sm file:font-semibold file:bg-primary-600 file:text-white hover:file:bg-primary-700 file:cursor-pointer">
                 </div>
                 @error('image')
                     <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
