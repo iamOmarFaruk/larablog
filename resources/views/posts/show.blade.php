@@ -127,7 +127,7 @@
                 count: {{ $post->likes()->count() }},
                 async toggleLike() {
                     @auth
-                            try {
+                                    try {
                             const response = await axios.post('{{ route('likes.toggle', $post) }}');
                             this.liked = response.data.liked;
                             this.count = response.data.count;
@@ -137,7 +137,7 @@
                     @else
                         window.location.href = '/login';
                     @endauth
-                    }
+                        }
             }
         }
 
@@ -149,23 +149,23 @@
                 createCommentHTML(comment) {
                     const initials = comment.user.name.substring(0, 2).toUpperCase();
                     return `
-                            <div class="flex space-x-4 mb-4 animate-fade-in" id="comment-${comment.id}">
-                                <div class="flex-shrink-0">
-                                    <div class="h-10 w-10 rounded-full bg-primary-100 text-primary-600 flex items-center justify-center font-bold text-sm">
-                                        ${initials}
-                                    </div>
-                                </div>
-                                <div class="flex-grow">
-                                    <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
-                                        <div class="flex justify-between items-center mb-2">
-                                            <h5 class="font-bold text-gray-900">${comment.user.name}</h5>
-                                            <span class="text-xs text-gray-500">just now</span>
+                                <div class="flex space-x-4 mb-4 animate-fade-in" id="comment-${comment.id}">
+                                    <div class="flex-shrink-0">
+                                        <div class="h-10 w-10 rounded-full bg-primary-100 text-primary-600 flex items-center justify-center font-bold text-sm">
+                                            ${initials}
                                         </div>
-                                        <p class="text-gray-700 text-sm mb-3">${this.escapeHtml(comment.content)}</p>
+                                    </div>
+                                    <div class="flex-grow">
+                                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                                            <div class="flex justify-between items-center mb-2">
+                                                <h5 class="font-bold text-gray-900">${comment.user.name}</h5>
+                                                <span class="text-xs text-gray-500">just now</span>
+                                            </div>
+                                            <p class="text-gray-700 text-sm mb-3">${this.escapeHtml(comment.content)}</p>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        `;
+                            `;
                 },
 
                 escapeHtml(text) {
@@ -200,9 +200,11 @@
                             commentCountEl.textContent = `${currentCount + 1} Comments`;
                         }
 
+                        Toast.success('Comment Posted!', 'Your comment has been added.');
+
                     } catch (error) {
                         console.error('Error posting comment:', error);
-                        alert('Failed to post comment. Please try again.');
+                        Toast.error('Failed!', 'Could not post comment. Please try again.');
                     } finally {
                         this.submitting = false;
                     }
@@ -243,17 +245,19 @@
 
                         // Clear the textarea and hide the form
                         textarea.value = '';
-                        
+
                         // Use Alpine's _x_dataStack to close the reply form
                         if (replyContainer && replyContainer._x_dataStack) {
                             replyContainer._x_dataStack[0].replyOpen = false;
                         }
 
+                        Toast.success('Reply Posted!', 'Your reply has been added.');
+
                     } catch (error) {
                         console.error('Error replying:', error);
-                        alert('Failed to reply. Please try again.');
+                        Toast.error('Failed!', 'Could not post reply. Please try again.');
                     }
-                    
+
                     submitBtn.disabled = false;
                     submitBtn.textContent = 'Post Reply';
                 }

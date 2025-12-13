@@ -74,7 +74,7 @@ class CategoryController extends Controller
     public function destroy(Category $category)
     {
         if ($category->posts()->exists()) {
-            return back()->withErrors(['error' => 'Cannot delete category with associated posts.']);
+            return back()->with('error', 'Cannot delete category with associated posts.');
         }
 
         // Delete image

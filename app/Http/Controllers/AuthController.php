@@ -24,11 +24,9 @@ class AuthController extends Controller
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
 
-            if (Auth::user()->isAdmin()) {
-                return redirect()->intended('/admin/dashboard');
-            }
+            $redirectTo = Auth::user()->isAdmin() ? '/admin/dashboard' : '/admin/dashboard';
 
-            return redirect()->intended('/');
+            return redirect()->intended($redirectTo)->with('success', 'Welcome back, ' . Auth::user()->name . '!');
         }
 
         return back()->withErrors([
@@ -54,7 +52,7 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect('/');
+        return redirect('/admin/dashboard')->with('success', 'Account created successfully! Welcome to Larablog.');
     }
 
     public function logout(Request $request)
@@ -64,6 +62,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        return redirect('/')->with('success', 'You have been logged out successfully.');
     }
 }
