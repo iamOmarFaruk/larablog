@@ -58,14 +58,20 @@
                             </span>
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                            <a href="{{ route('admin.categories.edit', $category) }}"
-                                class="text-primary-600 hover:text-primary-900 mr-4">Edit</a>
-                            <form action="{{ route('admin.categories.destroy', $category) }}" method="POST" class="inline-block"
-                                onsubmit="return confirm('Are you sure?');">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="text-red-600 hover:text-red-900">Delete</button>
-                            </form>
+                            <a href="{{ route('categories.show', $category) }}" target="_blank"
+                                class="text-gray-600 hover:text-gray-900 mr-4">View Posts</a>
+                            @can('update', $category)
+                                <a href="{{ route('admin.categories.edit', $category) }}"
+                                    class="text-primary-600 hover:text-primary-900 mr-4">Edit</a>
+                            @endcan
+                            @can('delete', $category)
+                                <form action="{{ route('admin.categories.destroy', $category) }}" method="POST" class="inline-block"
+                                    onsubmit="return confirm('Are you sure?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="text-red-600 hover:text-red-900">Delete</button>
+                                </form>
+                            @endcan
                         </td>
                     </tr>
                 @empty
@@ -109,14 +115,20 @@
                     <p class="text-xs text-gray-600 mt-3 line-clamp-2">{{ $category->description }}</p>
                 @endif
                 <div class="flex items-center justify-end gap-4 mt-4 pt-3 border-t border-gray-100">
-                    <a href="{{ route('admin.categories.edit', $category) }}"
-                        class="text-sm text-primary-600 hover:text-primary-900 font-medium">Edit</a>
-                    <form action="{{ route('admin.categories.destroy', $category) }}" method="POST" class="inline-block"
-                        onsubmit="return confirm('Are you sure?');">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="text-sm text-red-600 hover:text-red-900 font-medium">Delete</button>
-                    </form>
+                    <a href="{{ route('categories.show', $category) }}" target="_blank"
+                        class="text-sm text-gray-600 hover:text-gray-900 font-medium">View Posts</a>
+                    @can('update', $category)
+                        <a href="{{ route('admin.categories.edit', $category) }}"
+                            class="text-sm text-primary-600 hover:text-primary-900 font-medium">Edit</a>
+                    @endcan
+                    @can('delete', $category)
+                        <form action="{{ route('admin.categories.destroy', $category) }}" method="POST" class="inline-block"
+                            onsubmit="return confirm('Are you sure?');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="text-sm text-red-600 hover:text-red-900 font-medium">Delete</button>
+                        </form>
+                    @endcan
                 </div>
             </div>
         @empty
