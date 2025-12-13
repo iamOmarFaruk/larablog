@@ -33,7 +33,7 @@
             </div>
         </div>
 
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-10 relative z-10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-[15px] relative z-10">
             <!-- Content Card -->
             <div class="bg-white rounded-xl sm:rounded-2xl shadow-xl p-5 sm:p-8 md:p-12 mb-8 sm:mb-12">
                 <div
