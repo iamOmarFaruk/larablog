@@ -28,7 +28,7 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255|unique:categories',
+            'name' => 'required|string|max:100|unique:categories',
             'description' => 'nullable|string',
             'image' => 'nullable|image|max:2048',
         ]);
@@ -58,7 +58,7 @@ class CategoryController extends Controller
         $this->authorize('update', $category);
 
         $validated = $request->validate([
-            'name' => 'required|string|max:255|unique:categories,name,' . $category->id,
+            'name' => 'required|string|max:100|unique:categories,name,' . $category->id,
             'description' => 'nullable|string',
             'image' => 'nullable|image|max:2048',
         ]);

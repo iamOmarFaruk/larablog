@@ -45,7 +45,7 @@ class PostController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'category_id' => 'required|exists:categories,id',
-            'content' => 'required|string',
+            'content' => 'required|string|min:50',
             'status' => 'required|in:draft,published',
             'image' => 'nullable|image|max:2048',
         ]);
@@ -88,7 +88,7 @@ class PostController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'category_id' => 'required|exists:categories,id',
-            'content' => 'required|string',
+            'content' => 'required|string|min:50',
             'status' => 'required|in:draft,published',
             'image' => 'nullable|image|max:2048',
         ]);
