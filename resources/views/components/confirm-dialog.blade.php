@@ -37,11 +37,11 @@
                         Cancel
                     </button>
                     <button id="confirm-yes"
-                        class="px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 rounded-lg transition-colors flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        class="px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 rounded-lg transition-colors flex items-center gap-2 disabled:opacity-50">
+                        <svg id="confirm-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                         </svg>
-                        Yes, Delete
+                        <span id="confirm-btn-text">Yes, Delete</span>
                     </button>
                 </div>
             </div>
@@ -50,11 +50,12 @@
 </div>
 
 <script>
-    // Toast-style Confirmation System
+    // Toast-style Confirmation System with AJAX Delete
     window.ConfirmDialog = {
         container: null,
         toast: null,
         pendingForm: null,
+        pendingRow: null,
 
         init() {
             this.container = document.getElementById('confirm-container');
@@ -79,8 +80,11 @@
         show(options) {
             document.getElementById('confirm-title').textContent = options.title || 'Delete Confirmation';
             document.getElementById('confirm-message').textContent = options.message || 'Are you sure? This action cannot be undone.';
+            document.getElementById('confirm-btn-text').textContent = 'Yes, Delete';
+            document.getElementById('confirm-yes').disabled = false;
 
             this.pendingForm = options.form || null;
+            this.pendingRow = options.row || null;
             
             // Show container
             this.container.style.display = 'block';
@@ -100,15 +104,68 @@
             setTimeout(() => {
                 this.container.style.display = 'none';
                 this.pendingForm = null;
+                this.pendingRow = null;
             }, 300);
         },
 
-        confirm() {
-            if (this.pendingForm) {
+        async confirm() {
+            if (!this.pendingForm) return;
+            
+            const form = this.pendingForm;
+            const row = this.pendingRow;
+            const confirmBtn = document.getElementById('confirm-yes');
+            const btnText = document.getElementById('confirm-btn-text');
+            
+            // Show loading state
+            confirmBtn.disabled = true;
+            btnText.textContent = 'Deleting...';
+            
+            try {
+                const formData = new FormData(form);
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                });
+                
+                if (response.ok || response.redirected) {
+                    // Close dialog
+                    this.close();
+                    
+                    // Remove row with animation
+                    if (row) {
+                        row.style.transition = 'all 0.3s ease';
+                        row.style.opacity = '0';
+                        row.style.transform = 'translateX(20px)';
+                        
+                        setTimeout(() => {
+                            row.remove();
+                            
+                            // Check if table/list is empty
+                            const tbody = document.querySelector('tbody');
+                            const mobileCards = document.querySelector('.md\\:hidden .space-y-4');
+                            
+                            if (tbody && tbody.children.length === 0) {
+                                tbody.innerHTML = `<tr><td colspan="5" class="px-6 py-4 whitespace-nowrap text-center text-gray-500">No items found.</td></tr>`;
+                            }
+                        }, 300);
+                    }
+                    
+                    // Show success toast
+                    if (window.Toast) {
+                        Toast.success('Deleted!', 'Item has been deleted successfully.');
+                    }
+                } else {
+                    throw new Error('Delete failed');
+                }
+            } catch (error) {
+                console.error('Delete error:', error);
                 this.close();
-                setTimeout(() => {
-                    this.pendingForm.submit();
-                }, 350);
+                if (window.Toast) {
+                    Toast.error('Error!', 'Failed to delete. Please try again.');
+                }
             }
         }
     };
@@ -122,11 +179,16 @@
     window.confirmDelete = function(event, options = {}) {
         event.preventDefault();
         event.stopPropagation();
+        
+        const form = event.target.closest('form');
+        // Find the table row or card containing this form
+        const row = form.closest('tr') || form.closest('.bg-white.rounded-xl');
 
         ConfirmDialog.show({
             title: options.title || 'Delete Confirmation',
             message: options.message || 'Are you sure you want to delete this? This action cannot be undone.',
-            form: event.target.closest('form')
+            form: form,
+            row: row
         });
 
         return false;
