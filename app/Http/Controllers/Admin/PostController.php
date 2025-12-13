@@ -9,14 +9,27 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class PostController extends Controller
 {
+    use AuthorizesRequests;
+
     public function index()
     {
-        $posts = Post::with(['category', 'user'])
-            ->latest()
-            ->paginate(10);
+        $user = Auth::user();
+
+        // Admins see all posts, regular users see only their own
+        if ($user->isAdmin()) {
+            $posts = Post::with(['category', 'user'])
+                ->latest()
+                ->paginate(10);
+        } else {
+            $posts = Post::with(['category', 'user'])
+                ->where('user_id', $user->id)
+                ->latest()
+                ->paginate(10);
+        }
 
         return view('admin.posts.index', compact('posts'));
     }
@@ -62,12 +75,16 @@ class PostController extends Controller
 
     public function edit(Post $post)
     {
+        $this->authorize('update', $post);
+
         $categories = Category::all();
         return view('admin.posts.edit', compact('post', 'categories'));
     }
 
     public function update(Request $request, Post $post)
     {
+        $this->authorize('update', $post);
+
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'category_id' => 'required|exists:categories,id',
@@ -104,6 +121,8 @@ class PostController extends Controller
 
     public function destroy(Post $post)
     {
+        $this->authorize('delete', $post);
+
         if ($post->image && Str::startsWith($post->image, '/storage/')) {
             Storage::disk('public')->delete(str_replace('/storage/', '', $post->image));
         }
