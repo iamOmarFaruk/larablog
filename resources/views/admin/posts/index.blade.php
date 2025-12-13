@@ -1,10 +1,10 @@
 @extends('layouts.admin')
 
 @section('content')
-    <div class="flex justify-between items-center mb-6">
-        <h2 class="text-2xl font-bold text-gray-800">Posts</h2>
+    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
+        <h2 class="text-xl sm:text-2xl font-bold text-gray-800">Posts</h2>
         <a href="{{ route('admin.posts.create') }}"
-            class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors shadow-sm flex items-center">
+            class="px-4 py-2.5 sm:py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors shadow-sm flex items-center justify-center text-sm">
             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
             </svg>
@@ -12,7 +12,8 @@
         </a>
     </div>
 
-    <div class="bg-white shadow-sm rounded-xl border border-gray-100 overflow-hidden">
+    <!-- Desktop Table View -->
+    <div class="hidden md:block bg-white shadow-sm rounded-xl border border-gray-100 overflow-hidden">
         <table class="min-w-full divide-y divide-gray-200">
             <thead class="bg-gray-50">
                 <tr>
@@ -96,6 +97,56 @@
             </tbody>
         </table>
         <div class="px-6 py-4 border-t border-gray-200">
+            {{ $posts->links() }}
+        </div>
+    </div>
+
+    <!-- Mobile Card View -->
+    <div class="md:hidden space-y-4">
+        @forelse($posts as $post)
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
+                <div class="flex items-start gap-3">
+                    @if($post->image)
+                        <img class="h-12 w-12 rounded-lg object-cover flex-shrink-0" src="{{ $post->image }}" alt="">
+                    @else
+                        <div class="h-12 w-12 rounded-lg bg-gray-100 flex items-center justify-center text-gray-400 flex-shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z">
+                                </path>
+                            </svg>
+                        </div>
+                    @endif
+                    <div class="flex-1 min-w-0">
+                        <h3 class="text-sm font-medium text-gray-900 line-clamp-2">{{ $post->title }}</h3>
+                        <p class="text-xs text-gray-500 mt-1">by {{ $post->user->name }} · {{ $post->created_at->format('M d, Y') }}</p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-blue-50 text-blue-700 border border-blue-100">
+                                {{ $post->category->name }}
+                            </span>
+                            @if($post->status === 'published')
+                                <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-green-100 text-green-800">Published</span>
+                            @else
+                                <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">Draft</span>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-end gap-4 mt-4 pt-3 border-t border-gray-100">
+                    <a href="{{ route('admin.posts.edit', $post) }}" class="text-sm text-primary-600 hover:text-primary-900 font-medium">Edit</a>
+                    <form action="{{ route('admin.posts.destroy', $post) }}" method="POST" class="inline-block" onsubmit="return confirm('Are you sure?');">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="text-sm text-red-600 hover:text-red-900 font-medium">Delete</button>
+                    </form>
+                </div>
+            </div>
+        @empty
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 text-center text-gray-500">
+                No posts found.
+            </div>
+        @endforelse
+        <div class="mt-4">
             {{ $posts->links() }}
         </div>
     </div>

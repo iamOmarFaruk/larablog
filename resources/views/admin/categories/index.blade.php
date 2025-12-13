@@ -1,10 +1,10 @@
 @extends('layouts.admin')
 
 @section('content')
-    <div class="flex justify-between items-center mb-6">
-        <h2 class="text-2xl font-bold text-gray-800">Categories</h2>
+    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
+        <h2 class="text-xl sm:text-2xl font-bold text-gray-800">Categories</h2>
         <a href="{{ route('admin.categories.create') }}"
-            class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors shadow-sm flex items-center">
+            class="px-4 py-2.5 sm:py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors shadow-sm flex items-center justify-center text-sm">
             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
             </svg>
@@ -12,7 +12,8 @@
         </a>
     </div>
 
-    <div class="bg-white shadow-sm rounded-xl border border-gray-100 overflow-hidden">
+    <!-- Desktop Table View -->
+    <div class="hidden md:block bg-white shadow-sm rounded-xl border border-gray-100 overflow-hidden">
         <table class="min-w-full divide-y divide-gray-200">
             <thead class="bg-gray-50">
                 <tr>
@@ -77,6 +78,53 @@
             </tbody>
         </table>
         <div class="px-6 py-4 border-t border-gray-200">
+            {{ $categories->links() }}
+        </div>
+    </div>
+
+    <!-- Mobile Card View -->
+    <div class="md:hidden space-y-4">
+        @forelse($categories as $category)
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
+                <div class="flex items-center gap-3">
+                    @if($category->image)
+                        <img class="h-12 w-12 rounded-full object-cover flex-shrink-0" src="{{ $category->image }}" alt="">
+                    @else
+                        <div
+                            class="h-12 w-12 rounded-full bg-primary-100 flex items-center justify-center text-primary-600 font-bold text-lg flex-shrink-0">
+                            {{ substr($category->name, 0, 1) }}
+                        </div>
+                    @endif
+                    <div class="flex-1 min-w-0">
+                        <h3 class="text-sm font-medium text-gray-900">{{ $category->name }}</h3>
+                        <p class="text-xs text-gray-500">/{{ $category->slug }}</p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-green-100 text-green-800">
+                                {{ $category->posts_count }} posts
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                @if($category->description)
+                    <p class="text-xs text-gray-600 mt-3 line-clamp-2">{{ $category->description }}</p>
+                @endif
+                <div class="flex items-center justify-end gap-4 mt-4 pt-3 border-t border-gray-100">
+                    <a href="{{ route('admin.categories.edit', $category) }}"
+                        class="text-sm text-primary-600 hover:text-primary-900 font-medium">Edit</a>
+                    <form action="{{ route('admin.categories.destroy', $category) }}" method="POST" class="inline-block"
+                        onsubmit="return confirm('Are you sure?');">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="text-sm text-red-600 hover:text-red-900 font-medium">Delete</button>
+                    </form>
+                </div>
+            </div>
+        @empty
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 text-center text-gray-500">
+                No categories found.
+            </div>
+        @endforelse
+        <div class="mt-4">
             {{ $categories->links() }}
         </div>
     </div>

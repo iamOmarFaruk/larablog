@@ -3,7 +3,7 @@
 @section('content')
     <!-- Hero Section with Parallax -->
     <!-- Hero Slider Section -->
-    <div class="hero-swiper swiper h-[600px] w-full relative group">
+    <div class="hero-swiper swiper h-[450px] sm:h-[500px] md:h-[600px] w-full relative group">
         <div class="swiper-wrapper">
             @foreach($sliderPosts as $post)
                 <div class="swiper-slide relative flex items-center justify-center overflow-hidden">
@@ -13,25 +13,25 @@
                         </div>
                     </div>
 
-                    <div class="relative z-10 flex items-center justify-center w-full h-full px-4">
-                        <div class="text-center max-w-4xl">
+                    <div class="relative z-10 flex items-center justify-center w-full h-full px-4 sm:px-6">
+                        <div class="text-center max-w-4xl mx-auto">
                             <a href="{{ route('categories.show', $post->category) }}"
-                                class="inline-block px-5 py-2 mb-6 rounded-full bg-white/10 text-white text-sm font-semibold backdrop-blur-md border border-white/20 hover:bg-white/20 transition-all animate-fade-in-up stagger-1">
+                                class="inline-block px-4 py-1.5 sm:px-5 sm:py-2 mb-4 sm:mb-6 rounded-full bg-white/10 text-white text-xs sm:text-sm font-semibold backdrop-blur-md border border-white/20 hover:bg-white/20 transition-all animate-fade-in-up stagger-1">
                                 {{ $post->category->name }}
                             </a>
                             <h1
-                                class="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-6 tracking-tight leading-tight animate-fade-in-up stagger-2">
+                                class="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4 sm:mb-6 tracking-tight leading-tight animate-fade-in-up stagger-2">
                                 <a href="{{ route('posts.show', $post) }}" class="hover:text-primary-300 transition-colors">
                                     {{ $post->title }}
                                 </a>
                             </h1>
                             <p
-                                class="text-lg md:text-xl text-gray-200/90 mb-10 leading-relaxed max-w-2xl mx-auto line-clamp-2 animate-fade-in-up stagger-3">
+                                class="text-sm sm:text-lg md:text-xl text-gray-200/90 mb-6 sm:mb-10 leading-relaxed max-w-2xl mx-auto line-clamp-2 hidden sm:block animate-fade-in-up stagger-3">
                                 {!! Str::limit(strip_tags($post->content), 150) !!}
                             </p>
                             <div class="animate-fade-in-up stagger-4">
                                 <a href="{{ route('posts.show', $post) }}"
-                                    class="inline-flex items-center px-8 py-4 text-base font-semibold rounded-full text-secondary-900 bg-white hover:bg-gray-100 hover:shadow-xl transition-all cursor-pointer shadow-lg">
+                                    class="inline-flex items-center px-6 py-3 sm:px-8 sm:py-4 text-sm sm:text-base font-semibold rounded-full text-secondary-900 bg-white hover:bg-gray-100 hover:shadow-xl transition-all cursor-pointer shadow-lg">
                                     Read Article
                                     <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -45,20 +45,20 @@
             @endforeach
         </div>
 
-        <!-- Navigation -->
-        <div class="swiper-button-next !text-white/50 hover:!text-white transition-colors"></div>
-        <div class="swiper-button-prev !text-white/50 hover:!text-white transition-colors"></div>
+        <!-- Navigation (hidden on mobile) -->
+        <div class="swiper-button-next !text-white/50 hover:!text-white transition-colors !hidden sm:!flex"></div>
+        <div class="swiper-button-prev !text-white/50 hover:!text-white transition-colors !hidden sm:!flex"></div>
 
         <!-- Pagination -->
         <div class="swiper-pagination !bottom-8"></div>
     </div>
 
     <!-- Category Section -->
-    <div class="py-20 bg-white relative z-20">
+    <div class="py-12 sm:py-20 bg-white relative z-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl font-bold text-gray-900 sm:text-4xl">Browse Categories</h2>
-                <p class="mt-4 text-xl text-gray-500">Find the topics that interest you most.</p>
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 md:text-4xl">Browse Categories</h2>
+                <p class="mt-3 sm:mt-4 text-base sm:text-xl text-gray-500">Find the topics that interest you most.</p>
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
@@ -80,11 +80,11 @@
     </div>
 
     <!-- Recent Posts Section -->
-    <div id="recent-posts" class="py-20 bg-gray-50 relative z-20">
+    <div id="recent-posts" class="py-12 sm:py-20 bg-gray-50 relative z-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl font-bold text-gray-900 sm:text-4xl">Recent Insights</h2>
-                <p class="mt-4 text-xl text-gray-500">The latest articles from our community.</p>
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 md:text-4xl">Recent Insights</h2>
+                <p class="mt-3 sm:mt-4 text-base sm:text-xl text-gray-500">The latest articles from our community.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

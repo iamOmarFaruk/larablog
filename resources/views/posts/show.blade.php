@@ -3,20 +3,20 @@
 @section('content')
     <div class="bg-white min-h-screen pb-20">
         <!-- Header Image -->
-        <div class="h-[400px] w-full relative overflow-hidden bg-gray-900">
+        <div class="h-[300px] sm:h-[350px] md:h-[400px] w-full relative overflow-hidden bg-gray-900">
             <div class="absolute inset-0 bg-cover bg-center opacity-40 grayscale"
                 style="background-image: url('{{ $post->image }}');"></div>
             <div class="absolute inset-0 bg-black/20"></div>
-            <div class="absolute inset-x-0 bottom-0 p-8 pb-16">
+            <div class="absolute inset-x-0 bottom-0 p-4 sm:p-6 md:p-8 pb-12 sm:pb-16">
                 <div class="max-w-4xl mx-auto">
                     <a href="{{ route('categories.show', $post->category) }}"
-                        class="inline-block px-3 py-1 mb-4 rounded-md bg-white/10 text-white text-xs font-medium tracking-wide border border-white/20 hover:bg-white/20 transition-colors">
+                        class="inline-block px-3 py-1 mb-3 sm:mb-4 rounded-md bg-white/10 text-white text-xs font-medium tracking-wide border border-white/20 hover:bg-white/20 transition-colors">
                         {{ $post->category->name }}
                     </a>
-                    <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight tracking-tight">
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4 leading-tight tracking-tight">
                         {{ $post->title }}
                     </h1>
-                    <div class="flex items-center text-gray-300 text-sm space-x-4">
+                    <div class="flex flex-wrap items-center text-gray-300 text-xs sm:text-sm gap-2 sm:gap-0 sm:space-x-4">
                         <span class="flex items-center">
                             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -33,16 +33,16 @@
             </div>
         </div>
 
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 sm:-mt-8 relative z-10">
             <!-- Content Card -->
-            <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12 mb-12">
+            <div class="bg-white rounded-xl sm:rounded-2xl shadow-xl p-5 sm:p-8 md:p-12 mb-8 sm:mb-12">
                 <div
                     class="prose prose-lg max-w-none prose-headings:font-bold prose-headings:text-gray-900 prose-p:text-gray-700 prose-a:text-primary-600 hover:prose-a:text-primary-700">
                     {!! $post->content !!}
                 </div>
 
                 <!-- Interact Bar -->
-                <div class="mt-12 pt-8 border-t border-gray-100 flex items-center justify-between" x-data="likeSystem()">
+                <div class="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-gray-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4" x-data="likeSystem()">
                     <div class="flex items-center space-x-6">
                         <button @click="toggleLike" class="flex items-center space-x-2 group focus:outline-none"
                             :class="liked ? 'text-red-600' : 'text-gray-500'">
@@ -55,7 +55,7 @@
                                     </path>
                                 </svg>
                             </div>
-                            <span class="font-semibold text-lg" x-text="count + ' Likes'"></span>
+                            <span class="font-semibold text-base sm:text-lg" x-text="count + ' Likes'"></span>
                         </button>
 
                         <a href="#comments"
@@ -67,7 +67,7 @@
                                     </path>
                                 </svg>
                             </div>
-                            <span class="font-semibold text-lg">{{ $post->comments->count() }} Comments</span>
+                            <span class="font-semibold text-base sm:text-lg">{{ $post->comments->count() }} Comments</span>
                         </a>
                     </div>
 
@@ -79,10 +79,10 @@
 
             <!-- Comments Section -->
             <div id="comments" class="max-w-3xl mx-auto" x-data="commentSystem()">
-                <h3 class="text-2xl font-bold text-gray-900 mb-8">Discussion</h3>
+                <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-6 sm:mb-8">Discussion</h3>
 
                 @auth
-                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-8">
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 sm:p-6 mb-6 sm:mb-8">
                         <form @submit.prevent="submitComment">
                             <h4 class="text-sm font-semibold text-gray-700 mb-3">Leave a comment</h4>
                             <textarea x-model="newComment"
