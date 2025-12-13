@@ -1,9 +1,10 @@
 <!-- Toast-style Confirmation -->
-<div id="confirm-container" class="fixed top-20 right-5 z-[10000] max-w-md w-full pointer-events-none" style="display: none;">
+<div id="confirm-container" class="fixed top-20 right-5 z-[10000] max-w-md w-full pointer-events-none"
+    style="display: none;">
     <div id="confirm-toast" class="transform translate-x-full transition-transform duration-300 ease-out">
         <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden pointer-events-auto"
             style="border-left: 4px solid #ef4444;">
-            
+
             <div class="p-5">
                 <!-- Header -->
                 <div class="flex items-start gap-4">
@@ -15,21 +16,24 @@
                             </path>
                         </svg>
                     </div>
-                    
+
                     <!-- Content -->
                     <div class="flex-1 min-w-0">
                         <h3 id="confirm-title" class="text-base font-semibold text-gray-900">Delete Confirmation</h3>
-                        <p id="confirm-message" class="text-sm text-gray-500 mt-1">Are you sure you want to delete this item?</p>
+                        <p id="confirm-message" class="text-sm text-gray-500 mt-1">Are you sure you want to delete this
+                            item?</p>
                     </div>
-                    
+
                     <!-- Close -->
-                    <button id="confirm-close" class="flex-shrink-0 text-gray-400 hover:text-gray-600 transition-colors">
+                    <button id="confirm-close"
+                        class="flex-shrink-0 text-gray-400 hover:text-gray-600 transition-colors">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12"></path>
                         </svg>
                     </button>
                 </div>
-                
+
                 <!-- Actions -->
                 <div class="flex gap-3 mt-4 ml-14">
                     <button id="confirm-cancel"
@@ -38,8 +42,16 @@
                     </button>
                     <button id="confirm-yes"
                         class="px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 rounded-lg transition-colors flex items-center gap-2 disabled:opacity-50">
+                        <svg id="confirm-spinner" class="w-4 h-4 animate-spin hidden" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                            </circle>
+                            <path class="opacity-75" fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                            </path>
+                        </svg>
                         <svg id="confirm-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7">
+                            </path>
                         </svg>
                         <span id="confirm-btn-text">Yes, Delete</span>
                     </button>
@@ -60,7 +72,7 @@
         init() {
             this.container = document.getElementById('confirm-container');
             this.toast = document.getElementById('confirm-toast');
-            
+
             const closeBtn = document.getElementById('confirm-close');
             const cancelBtn = document.getElementById('confirm-cancel');
             const confirmBtn = document.getElementById('confirm-yes');
@@ -85,10 +97,10 @@
 
             this.pendingForm = options.form || null;
             this.pendingRow = options.row || null;
-            
+
             // Show container
             this.container.style.display = 'block';
-            
+
             // Slide in
             requestAnimationFrame(() => {
                 this.toast.classList.remove('translate-x-full');
@@ -100,7 +112,7 @@
             // Slide out
             this.toast.classList.remove('translate-x-0');
             this.toast.classList.add('translate-x-full');
-            
+
             setTimeout(() => {
                 this.container.style.display = 'none';
                 this.pendingForm = null;
@@ -110,16 +122,20 @@
 
         async confirm() {
             if (!this.pendingForm) return;
-            
+
             const form = this.pendingForm;
             const row = this.pendingRow;
             const confirmBtn = document.getElementById('confirm-yes');
             const btnText = document.getElementById('confirm-btn-text');
-            
+            const spinner = document.getElementById('confirm-spinner');
+            const icon = document.getElementById('confirm-icon');
+
             // Show loading state
             confirmBtn.disabled = true;
+            icon.classList.add('hidden');
+            spinner.classList.remove('hidden');
             btnText.textContent = 'Deleting...';
-            
+
             try {
                 const formData = new FormData(form);
                 const response = await fetch(form.action, {
@@ -129,30 +145,30 @@
                         'X-Requested-With': 'XMLHttpRequest'
                     }
                 });
-                
+
                 if (response.ok || response.redirected) {
                     // Close dialog
                     this.close();
-                    
+
                     // Remove row with animation
                     if (row) {
                         row.style.transition = 'all 0.3s ease';
                         row.style.opacity = '0';
                         row.style.transform = 'translateX(20px)';
-                        
+
                         setTimeout(() => {
                             row.remove();
-                            
+
                             // Check if table/list is empty
                             const tbody = document.querySelector('tbody');
                             const mobileCards = document.querySelector('.md\\:hidden .space-y-4');
-                            
+
                             if (tbody && tbody.children.length === 0) {
                                 tbody.innerHTML = `<tr><td colspan="5" class="px-6 py-4 whitespace-nowrap text-center text-gray-500">No items found.</td></tr>`;
                             }
                         }, 300);
                     }
-                    
+
                     // Show success toast
                     if (window.Toast) {
                         Toast.success('Deleted!', 'Item has been deleted successfully.');
@@ -166,20 +182,26 @@
                 if (window.Toast) {
                     Toast.error('Error!', 'Failed to delete. Please try again.');
                 }
+            } finally {
+                // Reset button state
+                confirmBtn.disabled = false;
+                spinner.classList.add('hidden');
+                icon.classList.remove('hidden');
+                btnText.textContent = 'Yes, Delete';
             }
         }
     };
 
     // Initialize when DOM is ready
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
         ConfirmDialog.init();
     });
 
     // Global function
-    window.confirmDelete = function(event, options = {}) {
+    window.confirmDelete = function (event, options = {}) {
         event.preventDefault();
         event.stopPropagation();
-        
+
         const form = event.target.closest('form');
         // Find the table row or card containing this form
         const row = form.closest('tr') || form.closest('.bg-white.rounded-xl');
