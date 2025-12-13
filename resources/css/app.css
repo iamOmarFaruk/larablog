@@ -49,6 +49,21 @@
     display: none !important;
 }
 
+/* Custom Focus Styles - Ocean Breeze Theme */
+*:focus {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+}
+
+*:focus:not(:focus-visible) {
+    outline: none;
+}
+
+*:focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+}
+
 /* All buttons should have pointer cursor */
 button,
 [type="button"],
