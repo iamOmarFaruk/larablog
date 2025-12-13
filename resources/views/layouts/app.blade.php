@@ -77,11 +77,8 @@
 
                             <div x-show="open" x-transition.origin.top.right x-cloak
                                 class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-1 z-50">
-                                @if(Auth::user()->isAdmin())
-                                    <a href="/admin/dashboard"
-                                        class="block px-4 py-2 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-700">Admin
-                                        Dashboard</a>
-                                @endif
+                                <a href="/admin/dashboard"
+                                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-700">Dashboard</a>
                                 <form method="POST" action="/logout">
                                     @csrf
                                     <button type="submit"
@@ -133,11 +130,8 @@
                 @auth
                     <div class="border-t border-gray-100 pt-3 mt-3">
                         <div class="px-4 py-2 text-sm text-gray-500">Signed in as {{ Auth::user()->name }}</div>
-                        @if(Auth::user()->isAdmin())
-                            <a href="/admin/dashboard"
-                                class="block px-4 py-3 rounded-lg text-gray-800 font-semibold hover:bg-primary-50 hover:text-primary-600 transition-colors">Admin
-                                Dashboard</a>
-                        @endif
+                        <a href="/admin/dashboard"
+                            class="block px-4 py-3 rounded-lg text-gray-800 font-semibold hover:bg-primary-50 hover:text-primary-600 transition-colors">Dashboard</a>
                         <form method="POST" action="/logout">
                             @csrf
                             <button type="submit"
